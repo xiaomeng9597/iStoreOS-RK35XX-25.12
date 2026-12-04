@@ -7,6 +7,10 @@
 # Blog: https://p3terx.com
 #===============================================
 
+# 添加预装软件包
+echo "CONFIG_PACKAGE_default-settings=y" >> .config
+
+
 # 追加自定义内核配置项
 echo "CONFIG_PSI=y
 CONFIG_KPROBES=y" >> target/linux/x86/64/config-6.12
