@@ -153,21 +153,9 @@ jobs:
       run: |
         cd openwrt
         echo -e "$(nproc) thread compile"
-        make -j$(nproc) 2>&1 | tee build-parallel.log \
-        || make -j1 2>&1 | tee build-j1.log \
-        || make -j1 V=s 2>&1 | tee build-verbose.log
-
+        make -j$(nproc) || make -j1 || make -j1 V=s
         echo "FILE_DATE=_$(date +"%Y%m%d%H%M")" >> $GITHUB_ENV
         echo "status=success" >> ${GITHUB_OUTPUT}
-
-    - name: Show errors
-      if: failure()
-      run: |
-        cd openwrt
-        for f in build-parallel.log build-j1.log build-verbose.log; do
-          [ -f "$f" ] && echo "===== $f =====" && \
-          grep -nE "Error [0-9]|error:|FAILED|No space left" "$f" | head -30
-        done
 
     - name: 检查磁盘空间
       if: (!cancelled())
